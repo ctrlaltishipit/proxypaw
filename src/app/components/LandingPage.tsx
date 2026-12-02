@@ -24,7 +24,9 @@ import AppWalkthrough from './landing/AppWalkthrough';
 import Trail, { stopLabel } from './landing/Trail';
 import { PET_FRIENDLY, isLive } from '../data/communities';
 import { MOBILE_SCREENS } from '../../mobile/screens';
-const CommunityWorld = lazy(() => import('./landing/CommunityWorld'));
+import { importWithRecovery } from '../reloadOnce';
+/** The 3D world's code, loaded on demand; survives a deploy that happened while the tab was open. */
+const loadWorld = () => importWithRecovery(() => import('./landing/CommunityWorld'));
 import {
   T, head, shell, SECTION, GAP, eyebrow, h2, lead, btnPrimary, btnSecondary, card,
   Reveal, RotatingWords, GLOBAL_CSS, useInView,
@@ -81,32 +83,38 @@ const SHARE_URL = 'https://wa.me/?text=' + encodeURIComponent(
  * If the 3D world fails (an old GPU, a lost WebGL context, a chunk that would not
  * load), the rest of the page carries on and this panel explains what happened.
  */
-class WorldBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
+class WorldBoundary extends Component<{ children: ReactNode; fallback: ReactNode; onError: () => void }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(err: unknown) { console.error('The 3D community failed to load', err); }
+  componentDidCatch(err: unknown) { console.error('The 3D community failed to load', err); this.props.onError(); }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
 /** Mounts the 3D world only once it is near the viewport, so three.js never slows first paint. */
 function WorldMount({ onJoin }: { onJoin: (source: string) => void }) {
   const [ref, seen] = useInView<HTMLDivElement>(0);
+  // Each attempt gets a fresh lazy component (React keeps a failed one failed). The first failure retries by
+  // itself; after that the visitor gets a button, never a dead end.
+  const [attempt, setAttempt] = useState(0);
+  const World = useMemo(() => lazy(loadWorld), [attempt]);
+  const onError = () => { if (attempt === 0) setTimeout(() => setAttempt(1), 900); };
   // While the 3D code loads the section shows a soft, out-of-focus still of the opening view, never an empty box. It is
   // blurred on purpose: the live view frames itself to the screen, so a sharp still could not line up with it and the
   // fade between the two would show doubled buildings.
   const frame: CSSProperties = { height: 'clamp(600px, 84vh, 800px)', borderRadius: 'clamp(20px, 3vw, 30px)', background: '#8fb772 url(/real/world-soft.jpg) center / cover no-repeat' };
   const placeholder = <div style={frame} />;
-  const failed = (
-    <div style={{ ...frame, background: 'linear-gradient(180deg, #d9ecf4, #edf6ea 60%, #d3e9c6)', height: 'auto', minHeight: 260, display: 'grid', placeItems: 'center', padding: 28, textAlign: 'center' }}>
-      <div style={{ maxWidth: 460 }}>
-        <div style={{ fontFamily: head, fontWeight: 800, fontSize: 20, color: T.ink, marginBottom: 8 }}>The 3D community could not load on this device.</div>
-        <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.6, color: T.sub }}>The walk tracker just below shows the same walk, start to receipt.</p>
+  const failed = attempt === 0 ? placeholder : (
+    <div style={{ ...frame, display: 'grid', placeItems: 'center', padding: 28, textAlign: 'center' }}>
+      <div style={{ maxWidth: 440, background: 'rgba(255,255,255,.92)', borderRadius: 22, padding: '22px 24px', boxShadow: '0 18px 40px rgba(20,48,31,.18)' }}>
+        <div style={{ fontFamily: head, fontWeight: 800, fontSize: 20, color: T.ink, marginBottom: 8 }}>The 3D community didn&rsquo;t load this time.</div>
+        <p style={{ margin: '0 0 16px', fontSize: 15.5, lineHeight: 1.6, color: T.sub }}>Try again, or follow the same walk in the tracker just below.</p>
+        <button className="pp-glass-btn pp-glass-primary" style={{ fontSize: 15, padding: '11px 22px', minHeight: 44 }} onClick={() => setAttempt((a) => a + 1)}>Try again</button>
       </div>
     </div>
   );
   return (
     <div ref={ref} data-trail-avoid>
-      {seen ? <WorldBoundary fallback={failed}><Suspense fallback={placeholder}><CommunityWorld onJoin={onJoin} /></Suspense></WorldBoundary> : placeholder}
+      {seen ? <WorldBoundary key={attempt} fallback={failed} onError={onError}><Suspense fallback={placeholder}><World onJoin={onJoin} /></Suspense></WorldBoundary> : placeholder}
     </div>
   );
 }
