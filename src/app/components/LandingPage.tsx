@@ -20,6 +20,7 @@
 import { Component, lazy, Suspense, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import WalkSimulator from './landing/WalkSimulator';
+import FirstBookingFilm from './landing/FirstBookingFilm';
 import AppWalkthrough from './landing/AppWalkthrough';
 import Trail, { stopLabel } from './landing/Trail';
 import { PET_FRIENDLY, isLive } from '../data/communities';
@@ -519,6 +520,12 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
             </Reveal>
           ))}
         </div>
+        {/* Steps 1 and 2 in motion: the founder's first-booking animation (2026-12-02). */}
+        <Reveal>
+          <div style={{ maxWidth: 920, margin: 'clamp(28px, 4vw, 48px) auto 0' }}>
+            <FirstBookingFilm />
+          </div>
+        </Reveal>
       </Section>
 
       {/* ------------------------------ try a walk ------------------------------ */}
