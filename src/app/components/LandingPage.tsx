@@ -20,7 +20,7 @@
 import { Component, lazy, Suspense, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import WalkSimulator from './landing/WalkSimulator';
-import FirstBookingFilm from './landing/FirstBookingFilm';
+import FilmLoop, { LOOP } from './landing/FilmLoop';
 import AppWalkthrough from './landing/AppWalkthrough';
 import Trail, { stopLabel } from './landing/Trail';
 import { PET_FRIENDLY, isLive } from '../data/communities';
@@ -498,6 +498,11 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
           title="Your neighbours already know your pet’s name."
           sub="Morning loops on the lawn, the evening dog-park hour, a quiet cat visit while you are at work. ProxyPaw turns the care that already happens between neighbours into something you can book and trust."
         />
+        <Reveal>
+          <div style={{ maxWidth: 980, margin: '0 auto clamp(26px, 3.4vw, 44px)' }}>
+            <FilmLoop name={LOOP.neighbours} alt="Trusted neighbours for your pets, inside your own gated community: a pet lover from your community, minutes from your tower." />
+          </div>
+        </Reveal>
         <div className="pp-mosaic">
           {[
             { src: '/real/community.jpg', alt: 'A Hyderabad gated community at sunrise: towers around a big central garden, one still under construction', label: 'Towers rising, gardens growing', pos: '50% 60%' },
@@ -536,10 +541,18 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
             </Reveal>
           ))}
         </div>
-        {/* Steps 1 and 2 in motion: the founder's first-booking animation (2026-12-02). */}
+        {/* The three steps in motion: the launch film's hero loop (the founder's GIF set, 2026-12-02). */}
         <Reveal>
           <div style={{ maxWidth: 920, margin: 'clamp(28px, 4vw, 48px) auto 0' }}>
-            <FirstBookingFilm />
+            <FilmLoop
+              name={LOOP.hero}
+              alt="Meet, book, watch: a free meet-and-greet at your door, booking a walk in about 30 seconds, then the walk live with photo updates."
+              appNote
+              caption={<div style={{ display: 'flex', gap: 10, alignItems: 'baseline', flexWrap: 'wrap', justifyContent: 'center' }}>
+                <span style={{ fontFamily: head, fontWeight: 800, fontSize: 15.5, color: T.ink }}>Your first booking, start to walk.</span>
+                <span style={{ fontSize: 14.5, color: T.sub }}>A free meet-and-greet at your door, then a walk booked in about 30 seconds.</span>
+              </div>}
+            />
           </div>
         </Reveal>
       </Section>
@@ -573,9 +586,17 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
           sub="These are the real ProxyPaw screens, clicked through for you. Pause, or pick any step."
         />
         <Reveal><AppWalkthrough /></Reveal>
-        <div style={{ marginTop: 26, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-          <button className="pp-glass-btn" style={btnSecondary} onClick={onTourClick}>Watch the whole app in 70 seconds</button>
-          <span style={{ fontSize: 14, color: T.muted }}>One video, every screen, on the Inside the app page.</span>
+        <div className="pp-split" style={{ marginTop: 'clamp(28px, 3.6vw, 44px)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 'clamp(20px, 4vw, 56px)', alignItems: 'center' }}>
+          <Reveal from="left">
+            <FilmLoop name={LOOP.book} alt="Book in 30 seconds: pick a day, a time and a duration, then confirm." appNote />
+          </Reveal>
+          <Reveal delay={100} from="right">
+            <h3 style={{ fontFamily: head, fontWeight: 800, fontSize: 'clamp(22px, 2.4vw, 28px)', letterSpacing: '-.02em', margin: '0 0 10px', color: T.ink }}>Pick a day, a time, a duration. About 30 seconds.</h3>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginTop: 16 }}>
+              <button className="pp-glass-btn" style={btnSecondary} onClick={onTourClick}>Watch the whole app in 70 seconds</button>
+              <span style={{ fontSize: 14, color: T.muted }}>One video, every screen, on the Inside the app page.</span>
+            </div>
+          </Reveal>
         </div>
       </Section>
 
@@ -584,15 +605,15 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
         <Heading stop="services" kicker="Services" title="Walks by day. Visits at home. Boarding by night." />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: GAP }}>
           {[
-            { img: '/real/walks.jpg', pos: '70% 55%', alt: 'A neighbour walking an indie dog on the community road', t: 'Dog walks', d: 'A trained neighbour walks your dog, GPS-tracked, with photo updates.', p: 'From ₹149' },
-            { img: '/real/cat-visit.jpg', pos: '58% 40%', alt: 'A volunteer petting a grey cat at home', t: 'Cat home visits', d: 'Feeding, fresh water, litter and play, in your cat’s own home.', p: 'From ₹129' },
-            { img: '/real/boarding.jpg', pos: '75% 70%', alt: 'A beagle asleep on a rug at a host home while a cat watches', t: 'Overnight boarding', d: 'Your dog or cat sleeps over at a vetted host’s home in your community. Daily photos, vet on call.', p: 'From ₹449 a night', badge: 'New' },
+            { loop: LOOP.live, alt: 'Watch the walk live: a neighbour walks a dog while the app shows the route and a photo update.', t: 'Dog walks', d: 'A trained neighbour walks your dog, GPS-tracked, with photo updates.', p: 'From ₹149' },
+            { loop: LOOP.cats, alt: 'Cats stay in their own home: a neighbour feeds the cat, refreshes the litter and gives cuddles.', t: 'Cat home visits', d: 'Feeding, fresh water, litter and play, in your cat’s own home.', p: 'From ₹129' },
+            { loop: LOOP.overnight, alt: 'Away overnight? A vetted host in your community, with daily photos and an emergency plan you agreed.', t: 'Overnight boarding', d: 'Your dog or cat sleeps over at a vetted host’s home in your community. Daily photos, vet on call.', p: 'From ₹449 a night', badge: 'New' },
           ].map((s, i) => (
             <Reveal key={s.t} delay={i * 110}>
               <button onClick={() => onJoin(`service-${s.t}`)} className="pp-lift pp-zoom" style={{ ...card, padding: 0, overflow: 'hidden', cursor: 'pointer', textAlign: 'left', width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden' }}>
-                  <img src={s.img} alt={s.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos, display: 'block' }} />
-                  {s.badge && <span style={{ position: 'absolute', top: 14, left: 14, background: 'rgba(255,255,255,.82)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', color: T.leafDeep, fontWeight: 800, fontSize: 12, padding: '5px 12px', borderRadius: 99 }}>{s.badge}</span>}
+                <div style={{ position: 'relative' }}>
+                  <FilmLoop name={s.loop} alt={s.alt} control={false} radius={0} shadow={false} />
+                  {s.badge && <span style={{ position: 'absolute', top: 12, right: 12, background: 'rgba(255,255,255,.82)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', color: T.leafDeep, fontWeight: 800, fontSize: 12, padding: '5px 12px', borderRadius: 99 }}>{s.badge}</span>}
                 </div>
                 <div style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
                   <h3 style={{ margin: 0, fontSize: 21, fontWeight: 800, letterSpacing: '-.02em', color: T.ink }}>{s.t}</h3>
@@ -615,6 +636,11 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
           title="Clear prices. Your neighbour keeps 70%."
           sub="Tap any price to see exactly where the money goes and what that time with your pet looks like."
         />
+        <Reveal>
+          <div style={{ maxWidth: 760, margin: '0 auto clamp(26px, 3.4vw, 44px)' }}>
+            <FilmLoop name={LOOP.price} alt="Walks from ₹149 for a 30-minute walk, and 70% goes to your neighbour." />
+          </div>
+        </Reveal>
         <Reveal><PriceExplainer onJoin={onJoin} /></Reveal>
       </Section>
 
@@ -688,6 +714,10 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
             <Kicker>Questions</Kicker>
             <h2 style={h2}>What pet parents ask first.</h2>
             <p style={{ ...lead, marginTop: 16 }}>Anything else? The founder reads every waitlist note herself.</p>
+            <div style={{ display: 'grid', gap: 18, marginTop: 28 }}>
+              <FilmLoop name={LOOP.checked} alt="Checked in person before anyone meets your pet: pet experience, ID and face match, a conversation in person, safety training and a supervised trial." appNote />
+              <FilmLoop name={LOOP.meet} alt="A free meet-and-greet at your door before the first booking. Either of you can stop after it." />
+            </div>
           </Reveal>
           <Reveal delay={100} from="right">
             <div style={{ display: 'grid', gap: 10 }}>
