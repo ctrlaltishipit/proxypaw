@@ -17,7 +17,7 @@
  * communities (realistic-visuals skill); they are illustrative, never presented
  * as real customers. Sample names only appear inside the walk demo, labelled.
  */
-import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import WalkSimulator from './landing/WalkSimulator';
 import FirstBookingFilm from './landing/FirstBookingFilm';
@@ -92,30 +92,16 @@ class WorldBoundary extends Component<{ children: ReactNode; fallback: ReactNode
 }
 
 /**
- * The five areas on one line (her request, 2026-12-02). The type scales with the column (container units) so the
- * row fits exactly from tablet to desktop; on phones, where five names cannot fit at a readable size, the row
- * slides sideways and fades at the edge that has more.
+ * The five areas (her request, 2026-12-02: one line; then "you work out on the design"). From tablet to desktop they
+ * sit on one line, the type scaled to the column (container units). On a phone column, where five names cannot share
+ * one line at a readable size, they wrap into two even rows at full size: nothing hidden, nothing to swipe.
+ * Rules: .pp-areas in GLOBAL_CSS (ui.tsx).
  */
 function AreaRow() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [edge, setEdge] = useState({ left: false, right: false });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const check = () => setEdge({ left: el.scrollLeft > 2, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
-    check();
-    const ro = new ResizeObserver(check);
-    ro.observe(el);
-    el.addEventListener('scroll', check, { passive: true });
-    return () => { ro.disconnect(); el.removeEventListener('scroll', check); };
-  }, []);
-  const mask = `linear-gradient(90deg, ${edge.left ? 'transparent, #000 10%' : '#000, #000'}, ${edge.right ? '#000 86%, transparent' : '#000'})`;
   return (
-    <div style={{ containerType: 'inline-size', marginTop: 10 }}>
-      <div ref={ref} className="pp-areas" style={{ display: 'flex', flexWrap: 'nowrap', gap: '0.4em', fontSize: 'clamp(10.5px, 2.4cqi, 13px)', overflowX: 'auto', scrollbarWidth: 'none', maskImage: mask, WebkitMaskImage: mask }}>
-        {AREAS.map((a) => (
-          <span key={a} style={{ flex: '0 0 auto', fontWeight: 600, color: T.leafDeep, background: T.leafGlass, padding: '0.38em 0.8em', borderRadius: 999, whiteSpace: 'nowrap' }}>{a}</span>
-        ))}
+    <div className="pp-areas-box">
+      <div className="pp-areas">
+        {AREAS.map((a) => <span key={a}>{a}</span>)}
       </div>
     </div>
   );
@@ -386,7 +372,7 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
             <div>
               {/* Where ProxyPaw is available (the founder's words, 2026-11-26: "We have expanded it to these places"). */}
               <div className="pp-enter" style={{ marginBottom: 22 }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: T.surface, border: `1px solid ${T.line}`, color: T.leaf, padding: '8px 14px 8px 11px', borderRadius: 999, fontSize: 13.5, fontWeight: 700 }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: T.surface, border: `1px solid ${T.line}`, color: T.leaf, padding: '8px 14px 8px 11px', borderRadius: 999, fontSize: 'clamp(12px, 3.5vw, 13.5px)', fontWeight: 700 }}>
                   <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden style={{ flex: '0 0 auto' }}>
                     <path d="M12 2.2c-4.1 0-7.4 3.2-7.4 7.3 0 5.3 6.3 11.6 6.8 12.1.3.3.9.3 1.2 0 .5-.5 6.8-6.8 6.8-12.1 0-4.1-3.3-7.3-7.4-7.3z" fill="currentColor" />
                     <circle cx="12" cy="9.6" r="2.7" fill="#fff" />
