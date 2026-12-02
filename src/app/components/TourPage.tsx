@@ -290,7 +290,7 @@ export default function TourPage({ onHomeClick, onJoin, onAboutClick }: TourPage
           </div>
           <br />
           <button className="pp-glass-btn pp-glass-primary" onClick={() => onJoin('tour-closing')} style={{ fontSize: 16.5, padding: '17px 38px' }}>
-            Join the waitlist
+            Sign up for the waitlist
           </button>
         </Reveal>
       </section>

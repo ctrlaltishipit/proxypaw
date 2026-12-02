@@ -22,7 +22,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import WalkSimulator from './landing/WalkSimulator';
 import AppWalkthrough from './landing/AppWalkthrough';
 import Trail, { stopLabel } from './landing/Trail';
-import { PET_FRIENDLY } from '../data/communities';
+import { PET_FRIENDLY, isLive } from '../data/communities';
 import { MOBILE_SCREENS } from '../../mobile/screens';
 const CommunityWorld = lazy(() => import('./landing/CommunityWorld'));
 import {
@@ -68,11 +68,11 @@ const FAQS = [
   { q: 'What do I see during a walk or visit?', a: 'Live GPS on every walk, photo updates during walks, visits and sleepovers, and a short report at the end. You can try it above with Biscuit.' },
   { q: 'Why does a 1-hour walk cost ₹249?', a: 'Because 70% of it, about ₹174, goes to your neighbour for a full hour of their time. The rest pays for verification, insurance, GPS tracking and support. Care passes bring the price down further.' },
   { q: 'Do you care for cats too?', a: 'Yes. Cat home visits (feeding, fresh water, litter, play and photos) from ₹129, and quiet-home cat boarding from ₹449 a night.' },
-  { q: 'When can I book in my community?', a: 'ProxyPaw is opening one community at a time. Join the waitlist with your community’s name, and we will tell you the day booking opens for you.' },
+  { q: 'When can I book in my community?', a: 'ProxyPaw is available now in Prestige High Fields and MyScape Courtyard, and opens one community at a time. For any other community, sign up for the waitlist with its name, and we will tell you the day it opens for you.' },
 ];
 
 const SHARE_URL = 'https://wa.me/?text=' + encodeURIComponent(
-  'Found this for our community: ProxyPaw, verified neighbours for dog walks, cat visits and boarding. Join the waitlist so they open here: https://www.proxypaw.com',
+  'Found this for our community: ProxyPaw, verified neighbours for dog walks, cat visits and boarding. Sign up for the waitlist so they open here: https://www.proxypaw.com',
 );
 
 /* ------------------------------- small parts ------------------------------ */
@@ -305,7 +305,7 @@ function PriceExplainer({ onJoin }: { onJoin: JoinFn }) {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: GAP, marginTop: GAP }}>
         {[
-          { t: 'Free to join.', d: 'Registering and exploring costs nothing. Booking opens with early access: join the waitlist and you are first in line.' },
+          { t: 'Free to join.', d: 'Registering and exploring costs nothing. Booking opens with early access: sign up for the waitlist and you are first in line.' },
           { t: 'New pet parent?', d: 'Add a coaching visit to any booking: a trained volunteer walks you through feeding, grooming and routines, in your own home.' },
           { t: 'Priced below the market.', d: 'Passes undercut every comparable plan we found in Hyderabad, and volunteers still keep their 70%.' },
         ].map((n) => (
@@ -363,7 +363,7 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
                 ProxyPaw matches you with verified pet lovers who live in your own gated community, for dog walks, cat home visits and overnight boarding. From ₹149.
               </p>
               <div className="pp-enter pp-hero-ctas" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', animationDelay: '.24s' }}>
-                <button className="pp-glass-btn pp-glass-primary" style={btnPrimary} onClick={() => onJoin('hero-join')}>Join the waitlist</button>
+                <button className="pp-glass-btn pp-glass-primary" style={btnPrimary} onClick={() => onJoin('hero-join')}>Sign up for the waitlist</button>
                 <button className="pp-glass-btn" style={btnSecondary} onClick={() => scrollTo('world')}>Watch a visit in 3D</button>
               </div>
               <div className="pp-enter" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, auto)', justifyContent: 'start', gap: 'clamp(18px, 3vw, 40px)', marginTop: 34, animationDelay: '.32s' }}>
@@ -414,6 +414,7 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
               {[...COMMUNITIES, ...COMMUNITIES].map((c, i) => (
                 <span key={i} style={{ display: 'inline-flex', alignItems: 'center', padding: '9px 18px', borderRadius: 999, background: 'linear-gradient(180deg, rgba(255,255,255,.9), rgba(46,125,79,.07))', border: `1px solid ${T.leafGlass2}`, boxShadow: 'inset 0 1px 0 #fff', color: T.leafDeep, fontWeight: 600, fontSize: 14, whiteSpace: 'nowrap' }}>
                   {c}
+                  {isLive(c) && <span style={{ marginLeft: 8, display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 800, color: '#fff', background: T.leaf, padding: '3px 8px', borderRadius: 999 }}><span aria-hidden style={{ width: 6, height: 6, borderRadius: 3, background: '#bff0c9' }} />Available</span>}
                 </span>
               ))}
             </div>
@@ -687,7 +688,7 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
                   Join in under a minute. Somewhere in your tower, a wagging tail is already waiting.
                 </p>
                 <div className="pp-hero-ctas" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 26 }}>
-                  <button className="pp-glass-btn pp-glass-primary" style={btnPrimary} onClick={() => onJoin('closing-cta')}>Join the waitlist, it’s free</button>
+                  <button className="pp-glass-btn pp-glass-primary" style={btnPrimary} onClick={() => onJoin('closing-cta')}>Sign up for the waitlist, it’s free</button>
                   <button className="pp-glass-btn pp-glass-dark" style={btnSecondary} onClick={onTourClick}>See inside the app</button>
                 </div>
               </div>

@@ -301,7 +301,7 @@ export default function WaitlistModal({ open, onClose, source = 'site', intent =
         className="pp-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Join the ProxyPaw waitlist"
+        aria-label="Sign up for the ProxyPaw waitlist"
         style={{
           width: 'min(1000px, 100%)', margin: 'auto', background: C.card, borderRadius: 32,
           overflow: 'hidden', display: 'grid', gridTemplateColumns: '1fr 1fr',
@@ -432,7 +432,7 @@ export default function WaitlistModal({ open, onClose, source = 'site', intent =
                   </h2>
                   <p style={{ fontSize: 15, lineHeight: 1.65, color: C.sub, margin: '0 0 22px' }}>
                     ProxyPaw is opening one community at a time. There are no accounts to log into
-                    yet, join the waitlist and we'll email you the moment your towers go live.
+                    yet, sign up for the waitlist and we'll email you the moment your towers go live.
                   </p>
                   <button
                     onClick={() => setMode('signup')}
@@ -442,7 +442,7 @@ export default function WaitlistModal({ open, onClose, source = 'site', intent =
                       cursor: 'pointer', boxShadow: '0 12px 28px rgba(224,102,47,.3)',
                     }}
                   >
-                    Join the waitlist
+                    Sign up for the waitlist
                   </button>
                 </div>
               ) : (

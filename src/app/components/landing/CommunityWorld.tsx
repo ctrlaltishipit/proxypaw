@@ -39,6 +39,7 @@ import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { T, head, body } from './ui';
 import { createActors, xf, paint, merge } from './worldActors';
 import type { Person } from './worldActors';
+import { isLive } from '../../data/communities';
 import { LAYOUTS, COMMUNITY_IDS, DRAFTS, AREAS } from './worldLayouts';
 import type { Area, CommunityId, StopId } from './worldLayouts';
 
@@ -2013,7 +2014,7 @@ export default function CommunityWorld({ onJoin }: { onJoin: (source: string) =>
             <div className="pp-world-row">
               <div className="pp-world-k" style={{ ...kicker, marginBottom: 0 }}>Community</div>
               <div role="group" aria-label="Community" className="pp-world-pills">
-                {shown.map((id) => <button key={id} aria-pressed={id === community} data-pp={`com-${id}`} className="pp-world-pill" onClick={() => pickCommunity(id)}>{LAYOUTS[id].name}</button>)}
+                {shown.map((id) => <button key={id} aria-pressed={id === community} data-pp={`com-${id}`} className="pp-world-pill" onClick={() => pickCommunity(id)}>{LAYOUTS[id].name}{isLive(LAYOUTS[id].name) && <span className="pp-world-live" title="Available" aria-label=", available" />}</button>)}
               </div>
             </div>
             <div className="pp-world-row">
@@ -2024,6 +2025,9 @@ export default function CommunityWorld({ onJoin }: { onJoin: (source: string) =>
             </div>
             <div className="pp-world-go" style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 14, flexWrap: 'wrap' }}>
               <div style={{ flex: '1 1 230px', minWidth: 0 }}>
+                {isLive(LY.name)
+                  ? <div data-pp="status" className="pp-world-status" data-live="1"><span aria-hidden className="pp-world-live" />Available in {LY.name}</div>
+                  : <button data-pp="status" type="button" className="pp-world-status" onClick={() => onJoin('world-status')}>Not open in {LY.name} yet · <u>Sign up for the waitlist</u></button>}
                 <div style={{ fontFamily: head, fontWeight: 800, fontSize: 15.5, letterSpacing: '-0.01em', color: T.ink }}>{svc.price}<span className="pp-world-blurb" style={{ fontFamily: body, fontWeight: 500, fontSize: 14, letterSpacing: 0, color: T.sub }}> · {LY.blurb}</span></div>
                 <div className="pp-world-line" style={{ fontSize: 13.5, color: T.sub, lineHeight: 1.45, marginTop: 3 }}>{LY.loopIsPath ? svc.line.replace('community track', 'community paths') : svc.line}</div>
                 <div data-pp="bank" className="pp-world-pts" style={{ fontSize: 13, color: T.sub, lineHeight: 1.45, marginTop: 5 }}>
@@ -2131,7 +2135,7 @@ export default function CommunityWorld({ onJoin }: { onJoin: (source: string) =>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', fontSize: 13, color: T.sub }}><span>{fin.who}: ₹{(fin.price * 0.7).toFixed(2)}</span><span>ProxyPaw: ₹{(fin.price * 0.3).toFixed(2)}</span></div>
             </div>
             <div style={{ display: 'grid', gap: 10 }}>
-              <button className="pp-glass-btn pp-glass-primary" onClick={() => onJoin(fin.src)} style={{ width: '100%' }}>Join the waitlist for the real thing</button>
+              <button className="pp-glass-btn pp-glass-primary" onClick={() => onJoin(fin.src)} style={{ width: '100%' }}>Sign up for the waitlist</button>
               <button data-pp="back" className="pp-glass-btn" style={{ width: '100%' }} onClick={() => api.current?.menu()}>Back to the communities</button>
             </div>
             <div style={{ fontSize: 11.5, color: T.muted2, marginTop: 10, textAlign: 'center' }}>A demo. Nothing is charged.</div>
@@ -2172,6 +2176,10 @@ export default function CommunityWorld({ onJoin }: { onJoin: (source: string) =>
         .pp-world-pill { border: 1px solid rgba(46,125,79,.2); background: rgba(255,255,255,.72); color: ${T.sub}; font-weight: 700; font-size: 13.5px; padding: 8px 15px; min-height: 38px; }
         .pp-world-chip { border: 1px solid transparent; background: transparent; color: ${T.sub}; font-weight: 600; font-size: 12.5px; padding: 5px 11px; min-height: 30px; }
         .pp-world-pill:hover { transform: translateY(-1px); background: #fff; }
+        .pp-world-live { display: inline-block; width: 7px; height: 7px; border-radius: 4px; background: ${T.leaf}; box-shadow: 0 0 0 3px rgba(46,125,79,.16); margin-left: 7px; vertical-align: 1px; }
+        .pp-world-status { display: block; border: 0; background: none; padding: 0; margin: 0 0 4px; font-family: ${body}; font-size: 13px; font-weight: 700; line-height: 1.4; color: ${T.marigoldDark}; text-align: left; cursor: pointer; }
+        .pp-world-status[data-live] { color: ${T.leaf}; cursor: default; }
+        .pp-world-status[data-live] .pp-world-live { margin: 0 7px 0 1px; }
         .pp-world-chip:hover { background: rgba(46,125,79,.07); }
         .pp-world-pill[aria-pressed="true"] { background: rgba(46,125,79,.16); border-color: rgba(46,125,79,.42); color: ${T.ink}; box-shadow: 0 0 0 3px rgba(46,125,79,.08); }
         .pp-world-chip[aria-pressed="true"] { background: rgba(46,125,79,.12); border-color: rgba(46,125,79,.3); color: ${T.ink}; font-weight: 700; }
