@@ -270,7 +270,7 @@ export default function WalkSimulator({ onJoin }: { onJoin: (source: string, int
   };
 
   const share = useMemo(() => 'https://wa.me/?text=' + encodeURIComponent(
-    'Found this for our community: ProxyPaw, verified neighbours for dog walks, cat visits and boarding. Join the waitlist so they open here: https://www.proxypaw.com',
+    'Found this for our community: ProxyPaw, verified neighbours for dog walks, cat visits and boarding. Sign up for the waitlist so they open here: https://www.proxypaw.com',
   ), []);
 
   const tab = (active: boolean): CSSProperties => ({
@@ -459,7 +459,7 @@ export default function WalkSimulator({ onJoin }: { onJoin: (source: string, int
                     </div>
                   </div>
                   <button className="pp-glass-btn pp-glass-primary" style={{ ...btnPrimary, width: '100%', justifyContent: 'center' }} onClick={() => { reset(); onJoin(`walk-demo-${mode}`); }}>
-                    Join the waitlist for the real thing
+                    Sign up for the waitlist
                   </button>
                   <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                     <a className="pp-glass-btn" href={share} target="_blank" rel="noreferrer" style={{ ...btnSecondary, flex: 1, justifyContent: 'center', fontSize: 14, textDecoration: 'none' }}>Share with your tower</a>

@@ -6,7 +6,7 @@
  * (project: ~/Documents/product-demos/proxypaw-app). One phone, all ten screens,
  * a cursor navigating from one to the next, a card per screen sliding to the left.
  * It plays muted while it is on screen and pauses when it leaves; the native
- * controls turn the sound on. Under reduced motion it waits for a press on play.
+ * controls turn the sound on (a narrated voice-over over the score, with English captions). Under reduced motion it waits for a press on play.
  * It starts in HD (about 11 MB); the 4K file (about 30 MB) loads only when the
  * visitor picks 4K, or goes full screen on a display that can show it.
  * To change the film, re-render the project at portrait-4k and replace the three
@@ -65,7 +65,7 @@ export default function AppFilm() {
           asking for a switch, your bookings and your community. A cursor does the tapping, so you can just watch.
         </p>
         <ul style={{ listStyle: 'none', margin: '22px 0 0', padding: 0, display: 'grid', gap: 10, maxWidth: 520 }}>
-          {['These are the real app screens, with sample pets and people.', 'It plays muted. Use the controls to turn the music on.', 'Rendered in 4K: pick 4K under the video, or go full screen.', 'Below, the same screens one at a time, at your own pace.'].map((t) => (
+          {['These are the real app screens, with sample pets and people.', 'It plays muted. Turn the sound on to hear a narrator walk you through it, or switch on captions.', 'Rendered in 4K: pick 4K under the video, or go full screen.', 'Below, the same screens one at a time, at your own pace.'].map((t) => (
             <li key={t} style={{ fontFamily: body, fontSize: 15.5, lineHeight: 1.55, color: T.sub, background: T.leafGlass, borderRadius: 14, padding: '10px 14px' }}>{t}</li>
           ))}
         </ul>
@@ -78,7 +78,9 @@ export default function AppFilm() {
           muted loop playsInline controls preload="none"
           aria-label="A 70-second video of the ProxyPaw app: a cursor moves through all ten screens, from the home screen to a live walk and the community"
           style={{ display: 'block', width: '100%', aspectRatio: '9 / 16', borderRadius: 27, background: T.canvas, objectFit: 'cover' }}
-        />
+        >
+          <track kind="captions" src="/films/proxypaw-app-tour.vtt" srcLang="en" label="English" />
+        </video>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '8px 6px 4px' }}>
           <span style={{ fontFamily: head, fontWeight: 700, fontSize: 12.5, color: T.muted }}>The app in 70 seconds</span>
           <span role="group" aria-label="Video quality" style={{ display: 'inline-flex', padding: 3, borderRadius: 999, background: T.leafGlass }}>

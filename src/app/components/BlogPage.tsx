@@ -303,7 +303,7 @@ function ArticleView({ article, onBack, onGetStarted }: { article: Article; onBa
             cursor: 'pointer', boxShadow: '0 12px 28px rgba(224,102,47,.3)',
           }}
         >
-          Join the waitlist
+          Sign up for the waitlist
         </button>
       </div>
     </article>

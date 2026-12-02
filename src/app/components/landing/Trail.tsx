@@ -393,7 +393,7 @@ export default function Trail({ onJoin }: { onJoin: (source: string) => void }) 
           </div>
           <div className="tr-actions">
             <button className="pp-glass-btn tr-next" tabIndex={hidden ? -1 : 0} onClick={() => (next ? go(next.id) : onJoin('walk-bar'))}>
-              {next ? (reached === 0 ? 'Start the walk' : 'Next stop') : 'Join the waitlist'}
+              {next ? (reached === 0 ? 'Start the walk' : 'Next stop') : 'Sign up for the waitlist'}
             </button>
             <button className="tr-hide" tabIndex={hidden ? -1 : 0} onClick={() => setMin(true)} aria-label="Hide the walk bar"><span>Hide</span><b aria-hidden="true" className="tr-x" /></button>
           </div>

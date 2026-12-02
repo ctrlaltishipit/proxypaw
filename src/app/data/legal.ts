@@ -16,7 +16,7 @@
  *    <lastmod> for both pages in public/sitemap.xml.
  */
 
-export const UPDATED = '26 November 2026';
+export const UPDATED = '2 December 2026';
 
 export type Block =
   | { p: string }
@@ -70,7 +70,6 @@ export const PRIVACY: LegalDoc = {
         { p: 'ProxyPaw (“we”, “us”) connects pet parents in gated communities with verified neighbours who walk dogs, visit cats at home and host overnight boarding. We are based in Hyderabad, Telangana, and were founded by Deekshitha. Today she is also the only person who can open the records described in this note.' },
         { p: 'Under India’s Digital Personal Data Protection Act, 2023, we are the “data fiduciary” for these details and you are the “data principal”. In plain words: the details are yours, and we are responsible for how we handle them. We follow that Act and the Digital Personal Data Protection Rules, 2025, as they come into force.' },
         { p: 'This note covers proxypaw.com and, once it opens, the ProxyPaw app. The rules for using them are in our [terms and conditions](/terms).' },
-        { note: 'The registered name and address of the business will be listed here.' },
       ],
     },
     {
@@ -83,7 +82,7 @@ export const PRIVACY: LegalDoc = {
           rows: {
             head: ['What', 'When', 'Why'],
             items: [
-              ['Your name, phone number, email address and community', 'When you join the waitlist as a pet parent, or register as a volunteer', 'To tell you when your community opens and to contact you about your place'],
+              ['Your name, phone number, email address and community', 'When you sign up for the waitlist as a pet parent, or register as a volunteer', 'To tell you when your community opens and to contact you about your place'],
               ['Which button or page you signed up from', 'Saved with your signup', 'To learn which parts of the site are useful'],
               ['Your date of birth', 'Volunteers only', 'To confirm that you are at least 21'],
               ['A short note about your experience with pets', 'Volunteers only', 'To decide who we invite to a conversation'],
@@ -116,7 +115,6 @@ export const PRIVACY: LegalDoc = {
             ['Payments', 'The amount, time and status of each payment. Card and UPI details are handled by a payment gateway. ProxyPaw will not store your card number or your UPI PIN.'],
           ],
         },
-        { note: 'The payment gateway, and any verification agency we use for background checks, will be named here before your details are sent to them. So will the way identity documents are checked and how long they are kept afterwards.' },
       ],
     },
     {
@@ -200,7 +198,6 @@ export const PRIVACY: LegalDoc = {
           ],
         },
         { p: 'Where a law requires us to keep a record for a set time, we keep it for that time even if you ask us to delete it, and we will tell you when that applies.' },
-        { note: 'The exact retention period for each type of record will be listed here.' },
       ],
     },
     {
@@ -216,7 +213,7 @@ export const PRIVACY: LegalDoc = {
       title: 'Children',
       short: 'ProxyPaw is for adults. We do not knowingly collect details from anyone under 18.',
       blocks: [
-        { p: 'You must be 18 or older to join the waitlist or use ProxyPaw, and 21 or older to register as a volunteer. If you believe someone under 18 has given us their details, tell us and we will delete them.' },
+        { p: 'You must be 18 or older to sign up for the waitlist or use ProxyPaw, and 21 or older to register as a volunteer. If you believe someone under 18 has given us their details, tell us and we will delete them.' },
       ],
     },
     {
@@ -271,7 +268,6 @@ export const PRIVACY: LegalDoc = {
       blocks: [
         { p: 'For any question, request or complaint about your personal data, use the form below, or the feedback box that appears after you sign up. Today both reach the founder directly.' },
         { p: 'If you are not satisfied with our answer, you may complain to the Data Protection Board of India, once you have first given us the chance to put things right.' },
-        { note: 'The name and contact details of our grievance officer, and a dedicated address for privacy requests, will be listed here.' },
       ],
     },
   ],
@@ -302,7 +298,6 @@ export const TERMS: LegalDoc = {
         { p: 'The care itself is provided by the volunteer you book. Volunteers are independent neighbours who choose whether and when to accept a booking. They are not employees, agents or partners of ProxyPaw.' },
         { p: 'Our part is to verify and train volunteers before they take a booking, to provide the tools for booking, payment, live tracking and photo updates, and to support both sides when something needs sorting out.' },
         { p: 'In these terms, a “pet parent” is anyone who books, or plans to book, care for their pet. A “volunteer” is a neighbour who has registered to provide that care. The site also calls volunteers “neighbours”. Volunteers are paid for each booking they complete.' },
-        { note: 'The registered name and address of the business will be listed here.' },
       ],
     },
     {
@@ -310,7 +305,7 @@ export const TERMS: LegalDoc = {
       title: 'Where we are today',
       short: 'A waitlist. There are no bookings, no payments and no app to download yet.',
       blocks: [
-        { p: 'ProxyPaw is opening one gated community at a time, starting in Hyderabad. Right now you can join the waitlist as a pet parent or register as a volunteer. You cannot book, pay or download the app yet.' },
+        { p: 'ProxyPaw is opening one gated community at a time, starting in Hyderabad. Right now you can sign up for the waitlist as a pet parent or register as a volunteer. You cannot book, pay or download the app yet.' },
         { p: 'Everything on the site about bookings, tracking, payments and passes describes how the service will work when it opens in your community. The parts of these terms about bookings, prices, payments and cancellations apply from that point.' },
         { p: 'We do not promise a date for any community, or that ProxyPaw will open in every community named on the site.' },
       ],
@@ -357,7 +352,6 @@ export const TERMS: LegalDoc = {
             'The Founding 1,000: the first 1,000 pet parents get a free onboarding session for their pet and ₹100 off their first booking, as described on the home page.',
           ],
         },
-        { note: 'The full conditions of the founding offer will be listed here: how it is claimed, when it ends, and whether it can be combined with a care pass.' },
       ],
     },
     {
@@ -410,7 +404,6 @@ export const TERMS: LegalDoc = {
         },
         { p: 'Of every booking, 70% goes to the volunteer for their time and care. The remaining 30% goes to ProxyPaw and pays for verification, insurance, GPS tracking and support.' },
         { p: 'Prices are in Indian rupees. The price you pay is the total shown on the confirmation screen before you pay, including any taxes that apply. We may change prices for future bookings. A change never affects a booking you have already confirmed.' },
-        { note: 'Whether the listed prices include GST, and how long each care pass stays valid, will be stated here.' },
       ],
     },
     {
@@ -429,7 +422,6 @@ export const TERMS: LegalDoc = {
             ['Paying volunteers', 'Volunteers receive their 70% share after a booking is completed. The payout schedule is shared at onboarding.'],
           ],
         },
-        { note: 'The payment gateway, the exact cancellation cut-offs, refund timelines and no-show charges will be listed here.' },
       ],
     },
     {
@@ -500,7 +492,6 @@ export const TERMS: LegalDoc = {
           ],
         },
         { p: 'The site describes every booking as insured. No booking can be made today, and the details of that cover will be published here, and shown to you, before the first one is.' },
-        { note: 'To be published here: the insurer, what the cover includes and excludes, how to make a claim, and who pays for emergency vet treatment.' },
       ],
     },
     {
@@ -630,7 +621,6 @@ export const TERMS: LegalDoc = {
         { p: 'Today, the way to reach us is the form below, or the feedback box that appears after you sign up. Both reach the founder directly.' },
         { p: 'Before booking opens we will name a grievance officer here, with their contact details, as the Consumer Protection (E-Commerce) Rules, 2020 require of online platforms. Those rules ask that a complaint is acknowledged within 48 hours and resolved within one month, and we will work to those timelines.' },
         { p: 'Complaints about something another member has posted will be handled under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.' },
-        { note: 'The grievance officer’s name, designation, phone number and email address will be listed here.' },
       ],
     },
   ],

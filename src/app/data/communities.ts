@@ -29,6 +29,11 @@ export const PET_FRIENDLY: { name: string; area: string; basis: 'plan' | 'founde
   { name: 'My Home 99', area: 'Kokapet', basis: 'plan', note: 'Brochure legend: "Pet Zone"' },
 ];
 
+/** Where ProxyPaw is live today (the founder, 2026-11-26: "operating in these two places"). The site says
+ *  "Available" for these and "Sign up for the waitlist" everywhere else (her rule, 2026-12-02). */
+export const LIVE_COMMUNITIES = ['Prestige High Fields', 'Myscape Courtyard'];
+export const isLive = (name: string) => LIVE_COMMUNITIES.some((n) => n.toLowerCase() === name.toLowerCase());
+
 /** The two communities the founder says ProxyPaw operates in today, plus the third she added to the explorer. */
 export const EXPLORER_COMMUNITIES = ['Prestige High Fields', 'Myscape Courtyard', 'The Olympus'];
 

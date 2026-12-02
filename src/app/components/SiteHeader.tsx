@@ -27,9 +27,9 @@ export default function SiteHeader({ nav }: { nav: FooterNav }) {
   const items: Array<{ key: Key; label: string; go: () => void }> = [
     { key: 'about', label: 'About', go: nav.toAbout },
     { key: 'how', label: 'How it works', go: () => nav.toSection('how') },
+    { key: 'tour', label: 'Inside the app', go: nav.toTour },
     { key: 'services', label: 'Services', go: () => nav.toSection('services') },
     { key: 'pricing', label: 'Pricing', go: () => nav.toSection('pricing') },
-    { key: 'tour', label: 'Inside the app', go: nav.toTour },
     { key: 'blog', label: 'Blogs', go: nav.toBlog },
   ];
 
@@ -123,8 +123,8 @@ export default function SiteHeader({ nav }: { nav: FooterNav }) {
 
         <div className="pph-right">
           <button className="pph-cta pp-glass-btn pp-glass-primary" onClick={() => { setOpen(false); nav.onJoin('header-join'); }}>
-            <span className="pph-cta-full">Join the waitlist</span>
-            <span className="pph-cta-short">Join waitlist</span>
+            <span className="pph-cta-full">Sign up for the waitlist</span>
+            <span className="pph-cta-short">Sign up</span>
           </button>
           <button
             className="pph-toggle"

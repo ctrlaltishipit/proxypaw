@@ -128,7 +128,7 @@ export default function SiteFooter({ nav }: { nav: FooterNav }) {
               onClick={() => nav.onJoin('footer-join')}
               style={{ fontSize: 15, padding: '15px 28px', flexShrink: 0 }}
             >
-              Join the waitlist
+              Sign up for the waitlist
             </button>
           </div>
 
