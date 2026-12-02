@@ -17,7 +17,7 @@
  * communities (realistic-visuals skill); they are illustrative, never presented
  * as real customers. Sample names only appear inside the walk demo, labelled.
  */
-import { Component, lazy, Suspense, useMemo, useState } from 'react';
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import WalkSimulator from './landing/WalkSimulator';
 import FirstBookingFilm from './landing/FirstBookingFilm';
@@ -89,6 +89,36 @@ class WorldBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   static getDerivedStateFromError() { return { failed: true }; }
   componentDidCatch(err: unknown) { console.error('The 3D community failed to load', err); this.props.onError(); }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
+}
+
+/**
+ * The five areas on one line (her request, 2026-12-02). The type scales with the column (container units) so the
+ * row fits exactly from tablet to desktop; on phones, where five names cannot fit at a readable size, the row
+ * slides sideways and fades at the edge that has more.
+ */
+function AreaRow() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ left: false, right: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setEdge({ left: el.scrollLeft > 2, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    el.addEventListener('scroll', check, { passive: true });
+    return () => { ro.disconnect(); el.removeEventListener('scroll', check); };
+  }, []);
+  const mask = `linear-gradient(90deg, ${edge.left ? 'transparent, #000 10%' : '#000, #000'}, ${edge.right ? '#000 86%, transparent' : '#000'})`;
+  return (
+    <div style={{ containerType: 'inline-size', marginTop: 10 }}>
+      <div ref={ref} className="pp-areas" style={{ display: 'flex', flexWrap: 'nowrap', gap: '0.4em', fontSize: 'clamp(10.5px, 2.4cqi, 13px)', overflowX: 'auto', scrollbarWidth: 'none', maskImage: mask, WebkitMaskImage: mask }}>
+        {AREAS.map((a) => (
+          <span key={a} style={{ flex: '0 0 auto', fontWeight: 600, color: T.leafDeep, background: T.leafGlass, padding: '0.38em 0.8em', borderRadius: 999, whiteSpace: 'nowrap' }}>{a}</span>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 /** Mounts the 3D world only once it is near the viewport, so three.js never slows first paint. */
@@ -356,14 +386,14 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
             <div>
               {/* Where ProxyPaw is available (the founder's words, 2026-11-26: "We have expanded it to these places"). */}
               <div className="pp-enter" style={{ marginBottom: 22 }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', background: T.surface, border: `1px solid ${T.line}`, color: T.leaf, padding: '8px 14px', borderRadius: 999, fontSize: 13.5, fontWeight: 700 }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: T.surface, border: `1px solid ${T.line}`, color: T.leaf, padding: '8px 14px 8px 11px', borderRadius: 999, fontSize: 13.5, fontWeight: 700 }}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden style={{ flex: '0 0 auto' }}>
+                    <path d="M12 2.2c-4.1 0-7.4 3.2-7.4 7.3 0 5.3 6.3 11.6 6.8 12.1.3.3.9.3 1.2 0 .5-.5 6.8-6.8 6.8-12.1 0-4.1-3.3-7.3-7.4-7.3z" fill="currentColor" />
+                    <circle cx="12" cy="9.6" r="2.7" fill="#fff" />
+                  </svg>
                   Now available in five areas of Hyderabad
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-                  {AREAS.map((a) => (
-                    <span key={a} style={{ fontSize: 13, fontWeight: 600, color: T.leafDeep, background: T.leafGlass, padding: '5px 11px', borderRadius: 999, whiteSpace: 'nowrap' }}>{a}</span>
-                  ))}
-                </div>
+                <AreaRow />
               </div>
               <h1 className="pp-enter" style={{ fontFamily: head, fontWeight: 800, fontSize: 'clamp(36px, 4.4vw, 60px)', lineHeight: 1.04, letterSpacing: '-0.035em', margin: 0, color: T.ink, animationDelay: '.08s' }}>
                 Trusted neighbours<br />to <RotatingWords color={T.marigold} words={['walk your dog.', 'feed your cat.', 'host sleepovers.', 'send you photos.']} />

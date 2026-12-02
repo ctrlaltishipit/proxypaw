@@ -227,6 +227,7 @@ export const GLOBAL_CSS = `
 .pp-kenburns { animation: pp-kenburns 22s ease-in-out infinite alternate; transform-origin: 62% 62%; will-change: transform; }
 @keyframes pp-kenburns { from { transform: scale(1); } to { transform: scale(1.09); } }
 @keyframes pp-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.pp-areas::-webkit-scrollbar { display: none; }
 .pp-focus:focus-visible, .pp-land button:focus-visible, .pp-land a:focus-visible { outline: 3px solid ${T.leaf}; outline-offset: 3px; }
 .pp-tab { transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
 .pp-faq summary { list-style: none; cursor: pointer; }
