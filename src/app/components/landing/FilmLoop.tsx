@@ -16,7 +16,6 @@ import { T } from './ui';
 export const LOOP = {
   hero: 'proxypaw-hero',
   neighbours: 'proxypaw-01-trusted-neighbours-in-your-community',
-  checked: 'proxypaw-02-checked-in-person-before-they-meet-your-pet',
   meet: 'proxypaw-03-free-meet-and-greet-at-your-door',
   book: 'proxypaw-04-book-in-30-seconds',
   live: 'proxypaw-05-watch-the-walk-live',

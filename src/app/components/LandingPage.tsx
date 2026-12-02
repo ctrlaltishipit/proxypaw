@@ -714,8 +714,9 @@ export default function LandingPage({ onJoin, onBlogClick, onTourClick, onAboutC
             <Kicker>Questions</Kicker>
             <h2 style={h2}>What pet parents ask first.</h2>
             <p style={{ ...lead, marginTop: 16 }}>Anything else? The founder reads every waitlist note herself.</p>
-            <div style={{ display: 'grid', gap: 18, marginTop: 28 }}>
-              <FilmLoop name={LOOP.checked} alt="Checked in person before anyone meets your pet: pet experience, ID and face match, a conversation in person, safety training and a supervised trial." appNote />
+            {/* Clip 02 ("Checked in person") is left out on purpose: it shows "ID and face match", a check the site does
+                not make anywhere else (2026-12-02). Put it back only if face matching is part of onboarding. */}
+            <div style={{ marginTop: 28 }}>
               <FilmLoop name={LOOP.meet} alt="A free meet-and-greet at your door before the first booking. Either of you can stop after it." />
             </div>
           </Reveal>
